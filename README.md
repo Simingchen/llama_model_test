@@ -6,14 +6,18 @@ Express 服务通过 `node-llama-cpp`（原生 `llama.cpp` 绑定）直接运行
 
 ## 安装和启动
 
-```bash
-npm install
-npm start
-```
+Download qwen model from remote repo before init app.
+
 
 # 用 curl 直接从魔搭下载，不用装额外工具
 curl -L -o qwen0.5b.gguf \
   "https://modelscope.cn/models/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/master/qwen2.5-0.5b-instruct-q4_k_m.gguf"
+
+
+```bash
+npm install
+npm start
+```
 
 默认监听 `http://127.0.0.1:3000`。模型加载完成后即可接收对话请求，可通过 `GET /health` 检查状态。
 启动服务后，在浏览器打开 `http://127.0.0.1:3000/` 即可使用内置的 Vue 对话页面。页面使用 CDN 加载 Vue 3，并通过同源 API 与服务通信；首次访问需要能够连接 CDN 获取 Vue。
